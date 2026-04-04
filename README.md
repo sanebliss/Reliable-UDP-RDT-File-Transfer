@@ -69,6 +69,27 @@ See `docs/output.png`
 
 ---
 
+## 📊 Wireshark Analysis
+
+To further validate the implementation, network traffic was analyzed using **Wireshark** during the file transfer process.
+
+### 🔍 Observations
+
+* UDP packets were exchanged between the client and server on port **9999**
+* Each data packet sent by the server was followed by an **ACK** from the client
+* Sequence numbers (**0 and 1**) were observed, confirming the **Stop-and-Wait protocol**
+* Retransmissions occurred when packets were lost (simulated), verifying reliability
+
+### 📈 Key Insights
+
+* Communication is **connectionless** (UDP), but reliability is achieved through application-layer logic
+* ACK packets ensure correct delivery and ordering of data
+* Timeout and retransmission mechanisms successfully handle packet loss
+
+### 🧠 Conclusion
+
+The Wireshark analysis confirms that the implemented system successfully mimics reliable data transfer (**RDT 3.0**) over an unreliable protocol like UDP.
+
 ## 🧠 Key Concepts
 
 * Reliable Data Transfer (RDT 3.0)
